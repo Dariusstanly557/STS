@@ -1,0 +1,353 @@
+.App {
+  text-align: center;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Group layout styles */
+.group-container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.group-list {
+  flex: 0 0 60%; /* 60% width */
+  border-right: 1px solid #e0e0e0;
+  padding-right: 20px;
+}
+
+.group-form {
+  flex: 0 0 40%; /* 40% width */
+  padding-left: 20px;
+}
+
+.group-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.group-table th,
+.group-table td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.group-table tr:hover {
+  background-color: #f9f9f9;
+  cursor: pointer;
+}
+
+.selected-row {
+  background-color: #e8f4ff;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+input[type="text"], textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.field-error {
+  color: #b00020;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.form-actions {
+  margin-top: 12px;
+}
+
+.form-actions button {
+  background-color: #1976d2;
+  color: #fff;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 4px;
+}
+
+/* Top header bar */
+.app-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 18px;
+  background: #ffffff;
+  border-bottom: 1px solid #e6e6e6;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.02);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.app-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: #333;
+}
+
+.user-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #1976d2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-icon svg {
+  display: block;
+}
+
+/* Make header sticky at top */
+body .app-header-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+/* App body layout: sidebar + content */
+.app-body {
+  display: flex;
+  height: calc(100vh - 56px); /* account for header height approx */
+}
+
+.app-sidebar {
+  width: 220px;
+  background: #0f1720; /* dark sidebar */
+  color: #cbd5e1;
+  padding: 12px 8px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.sidebar-parent {
+  margin-bottom: 8px;
+}
+
+.parent-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.parent-row:hover { background: rgba(255,255,255,0.02); }
+
+.parent-left { display:flex; align-items:center; gap:8px }
+.parent-icon svg { color: #94a3b8 }
+.parent-title { font-weight:600; font-size:13px }
+.parent-arrow { color:#6b7280 }
+
+.parent-children { padding-left: 8px; margin-top:6px }
+.child-row {
+  display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:4px; cursor:pointer;
+}
+.child-row:hover { background: rgba(255,255,255,0.02); }
+.child-icon { width:18px; text-align:center }
+.child-title { font-size:13px; color:#e6eef8 }
+
+.app-content {
+  flex:1; /* take remaining width */
+  overflow:auto;
+  background: #f6f8fa;
+}
+
+/* Make sidebar look closer to VS Code with a small top padding */
+.app-sidebar { padding-top: 14px }
+
+/* Sidebar collapsed state: icon-only */
+.app-sidebar.collapsed {
+  width: 56px;
+}
+
+.app-sidebar.collapsed .parent-title,
+.app-sidebar.collapsed .parent-arrow,
+.app-sidebar.collapsed .parent-children {
+  display: none;
+}
+
+.app-sidebar.collapsed .child-row { display: none }
+
+.sidebar-toggle {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:36px;
+  margin-bottom:8px;
+  color:#cbd5e1;
+  cursor:pointer;
+  border-radius:4px;
+}
+
+.sidebar-toggle:hover { background: rgba(255,255,255,0.02) }
+
+/* Group responsiveness and table scrolling rules */
+.app-content { overflow-x: hidden; }
+
+.group-container {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  box-sizing: border-box;
+  flex-wrap: nowrap; /* keep grid and form in the same row; allow children to shrink */
+}
+
+.group-list {
+  flex: 0 0 60%; /* 60% width */
+  border-right: 1px solid #e0e0e0;
+  padding-right: 20px;
+  min-width: 0; /* allow it to shrink below content width without forcing horizontal scroll */
+  box-sizing: border-box;
+}
+
+.group-form {
+  flex: 0 0 40%; /* 40% width */
+  padding-left: 20px;
+  min-width: 0; /* allow shrinking */
+  box-sizing: border-box;
+}
+
+.group-table-wrapper {
+  max-height: 440px; /* show up to ~8-10 rows then scroll vertically */
+  overflow-y: auto;
+  overflow-x: hidden; /* avoid horizontal scrollbar */
+}
+
+.group-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* make columns respect widths and allow ellipsis */
+}
+
+.group-table th, .group-table td { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.group-table th { font-weight: 600 }
+.cell-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+
+/* small screens: stack the form under the list */
+/* Only stack vertically on very small screens to avoid cramped UI */
+@media (max-width: 480px) {
+  .group-list, .group-form { flex-basis: 100%; border-right: none; padding-right: 0; padding-left: 0 }
+}
+
+/* Action buttons in grid */
+.cell-actions { width: 120px; text-align: right; padding-right: 8px }
+.action-btn { margin-left: 6px; padding: 6px 8px; border-radius: 4px; border: none; cursor: pointer; font-size: 12px; display:inline-flex; align-items:center; justify-content:center }
+.action-btn svg { display:block }
+.btn-edit { background: #f59e0b; color: #fff; width:34px; height:34px; padding:0 }
+.btn-delete { background: #ef4444; color: #fff; width:34px; height:34px; padding:0 }
+.action-btn:focus { outline: 2px solid rgba(0,0,0,0.08) }
+
+/* Prevent actions from causing table overflow */
+.group-table th:last-child, .group-table td:last-child { text-align: right }
+
+/* Confirm modal styles */
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index: 2000;
+}
+.confirm-dialog {
+  width: 360px;
+  max-width: calc(100% - 40px);
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.2);
+}
+.confirm-header { font-size: 16px; margin-bottom: 8px }
+.confirm-body { font-size: 14px; color: #333; margin-bottom: 12px }
+.confirm-actions { display:flex; justify-content:flex-end; gap:8px }
+.confirm-btn { padding: 8px 12px; border-radius:6px; border: none; cursor: pointer }
+.confirm-cancel { background: #e6eef8 }
+.confirm-ok { background: #ef4444; color: #fff }
+
+/* Toast styles */
+.app-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: rgba(17,24,39,0.95);
+  color: #fff;
+  padding: 10px 14px;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.2);
+  z-index: 3000;
+}
+
+/* Breadcrumbs */
+.breadcrumbs {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding: 12px 20px;
+  background: transparent;
+}
+.breadcrumb-item { display:flex; align-items:center; gap:8px; color:#374151; font-size:14px }
+.breadcrumb-link { color:#1f2937; text-decoration:none }
+.breadcrumb-link:hover { text-decoration:underline }
+.breadcrumb-sep { color:#9ca3af; margin-left:4px }
+.breadcrumb-icon { display:inline-flex; width:16px; height:16px; color:#6b7280 }
+.breadcrumb-text { color:#374151 }
+
+@media (max-width:600px) {
+  .breadcrumbs { padding:8px 12px; font-size:13px }
+  .breadcrumb-item { gap:6px }
+}
+
+/* Prevent inputs from causing horizontal overflow */
+label input[type="text"], label textarea { max-width: 100%; box-sizing: border-box }
